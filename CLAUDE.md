@@ -22,6 +22,17 @@ This is not a dependency regression — v1.0.3, before any Dependabot bumps, fai
 identically under Node 26. Don't chase it through the lockfile; switch Node.
 Versions 23–25 are untested.
 
+## Toolkit version and overrides
+
+`@kinvolk/headlamp-plugin` is the 0.15 preview since 2026-12-22: 0.14 pins vitest 3, tar 7
+and storybook 9, all with open advisories (three critical). The `overrides` in
+`package.json` lift what 0.15 still pulls in with one: `css-what`, `domutils`, `parse5`
+(i18next-parser's cheerio), `i18next`, `webpack-dev-middleware` (storybook) and the
+`minimatch` under typescript-eslint. All of it is build and test tooling; `dist/main.js`
+contains none of it and is byte-identical with 0.14. Drop an override once the toolkit
+no longer needs it (`npm ls <package>`). Left open: `elliptic` (no fixed version) and
+`glob`/`minimatch` under storybook.
+
 ## Commands
 
 Everything goes through `@kinvolk/headlamp-plugin`, which wraps the underlying
